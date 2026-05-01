@@ -6,19 +6,9 @@
 ### Explore Screen
 ![Header](assets/screenshots/ExploreScreen.png)
 
-### Drawer
-![CustomButton](assets/screenshots/Drawer.png)
+### Details
+![CustomButton](assets/screenshots/Details.png)
 
-### Cart Screen
-![ProductCard](assets/screenshots/ProductCard.png)
-
-### Checkout Screen
-![SectionHeader](assets/screenshots/CheckoutScreen.png)
-
-### Success Screen
-![SectionHeader](assets/screenshots/SuccessScreen.png)
-
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
 

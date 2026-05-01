@@ -1,80 +1,89 @@
-import React from 'react';
-import {ScrollView, StyleSheet, View} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 
 import Header from '../components/Header';
 import ProductCard from '../components/ProductCard';
-import SectionHeader from '../components/SectionHeader';
+import {fetchProducts, Product} from '../api/productsApi';
 import {SCREENS} from '../navigation/screens';
 
 const HomeScreen = () => {
   const navigation = useNavigation<any>();
 
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    // Load products from public REST API when screen opens
+    fetchProducts()
+      .then(result => {
+        setProducts(result);
+      })
+      .catch(() => {
+        setError('Failed to load products. Please check your internet connection.');
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={styles.screen}>
+        <Header />
+        <View style={styles.center}>
+          <ActivityIndicator size="large" color="#1F3D2B" />
+          <Text style={styles.message}>Loading products...</Text>
+        </View>
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View style={styles.screen}>
+        <Header />
+        <View style={styles.center}>
+          <Text style={styles.error}>{error}</Text>
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.screen}>
       <Header />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <SectionHeader title="Recommended outfits" />
-
-        <View style={styles.grid}>
+      <FlatList
+        data={products}
+        numColumns={2}
+        contentContainerStyle={styles.listContent}
+        columnWrapperStyle={styles.row}
+        keyExtractor={item => item.id.toString()}
+        renderItem={({item}) => (
           <ProductCard
-            title="Tailored Summer Edit"
-            price="$138"
-            image={require('../assets/images/home-screen/tailored-summer-edit.png')}
+            title={item.title}
+            price={`$${item.price}`}
+            imageUrl={item.thumbnail}
             onPress={() =>
               navigation.navigate(SCREENS.OUTFIT_DETAILS, {
-                outfitId: 1,
-                title: 'Tailored Summer Edit',
-                price: '$138',
+                outfitId: item.id,
+                title: item.title,
+                price: `$${item.price}`,
+                description: item.description,
+                imageUrl: item.thumbnail,
               })
             }
           />
-
-          <ProductCard
-           title="Tailored Summer Edit"
-            price="$138"
-            image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-            onPress={() =>
-              navigation.navigate(SCREENS.OUTFIT_DETAILS, {
-                outfitId: 1,
-                title: 'Tailored Summer Edit',
-                price: '$138',
-              })
-            }
-          />
-        </View>
-
-        <SectionHeader title="Trending now" />
-
-        <View style={styles.grid}>
-          <ProductCard
-            title="Tailored Summer Edit"
-            price="$138"
-            image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-            onPress={() =>
-              navigation.navigate(SCREENS.OUTFIT_DETAILS, {
-                outfitId: 1,
-                title: 'Tailored Summer Edit',
-                price: '$138',
-              })
-            }
-          />
-
-          <ProductCard
-            title="Tailored Summer Edit"
-            price="$138"
-            image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-            onPress={() =>
-              navigation.navigate(SCREENS.OUTFIT_DETAILS, {
-                outfitId: 1,
-                title: 'Tailored Summer Edit',
-                price: '$138',
-              })
-            }
-          />
-        </View>
-      </ScrollView>
+        )}
+      />
     </View>
   );
 };
@@ -86,79 +95,35 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  content: {
-    paddingHorizontal: 20,
+
+  listContent: {
+    paddingHorizontal: 10,
     paddingBottom: 24,
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+
+  row: {
     justifyContent: 'space-between',
+  },
+
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+  },
+
+  message: {
+    marginTop: 12,
+    fontSize: 15,
+    color: '#6F6F6F',
+    fontFamily: 'PlusJakartaSans-SemiBold',
+  },
+
+  error: {
+    fontSize: 15,
+    color: '#B00020',
+    textAlign: 'center',
+    fontFamily: 'PlusJakartaSans-SemiBold',
   },
 });
 
-
-// import React from 'react';
-// import {ScrollView, StyleSheet, View} from 'react-native';
-
-// import Header from '../components/Header';
-// import ProductCard from '../components/ProductCard';
-// import SectionHeader from '../components/SectionHeader';
-
-// const HomeScreen = () => {
-//   return (
-//     <View style={styles.screen}>
-//       <Header />
-
-//       <ScrollView contentContainerStyle={styles.content}>
-//         <SectionHeader title="Recommended outfits" />
-
-//         <View style={styles.grid}>
-//           <ProductCard
-//             title="Tailored Summer Edit"
-//             price="$138"
-//             image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-//           />
-//           <ProductCard
-//             title="Tailored Summer Edit"
-//             price="$138"
-//             image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-//           />
-//         </View>
-
-//         <SectionHeader title="Trending now" />
-
-//         <View style={styles.grid}>
-//           <ProductCard
-//             title="Tailored Summer Edit"
-//             price="$138"
-//             image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-//           />
-//           <ProductCard
-//             title="Tailored Summer Edit"
-//             price="$138"
-//             image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-//           />
-//         </View>
-//       </ScrollView>
-//     </View>
-//   );
-// };
-
-// export default HomeScreen;
-
-// const styles = StyleSheet.create({
-//   screen: {
-//     flex: 1,
-//     backgroundColor: '#FFFFFF',
-//   },
-//   content: {
-//     paddingHorizontal: 20,
-//     paddingBottom: 24,
-//   },
-//   grid: {
-//     flexDirection: 'row',
-//     flexWrap: 'wrap',
-//     justifyContent: 'space-between',
-//   },
-// });

@@ -1,6 +1,6 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-
+import ExploreScreen from '../screens/ExploreScreen';
 import HomeScreen from '../screens/HomeScreen';
 import CartScreen from '../screens/CartScreen';
 import OutfitDetailsScreen from '../screens/OutfitDetailsScreen';
@@ -15,6 +15,19 @@ export const HomeStackNavigator = () => {
   return (
     <Stack.Navigator screenOptions={{headerShown: false}}>
       <Stack.Screen name={SCREENS.HOME} component={HomeScreen} />
+      <Stack.Screen
+        name={SCREENS.OUTFIT_DETAILS}
+        component={OutfitDetailsScreen}
+      />
+    </Stack.Navigator>
+  );
+};
+
+// Explore stack keeps bottom tabs visible while opening outfit details
+export const ExploreStackNavigator = () => {
+  return (
+    <Stack.Navigator screenOptions={{headerShown: false}}>
+      <Stack.Screen name={SCREENS.EXPLORE} component={ExploreScreen} />
       <Stack.Screen
         name={SCREENS.OUTFIT_DETAILS}
         component={OutfitDetailsScreen}
