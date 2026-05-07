@@ -6,22 +6,25 @@ import {
   Text,
   View,
 } from 'react-native';
+
 import {useNavigation} from '@react-navigation/native';
 
 import Header from '../components/Header';
 import ProductCard from '../components/ProductCard';
+
 import {fetchProducts, Product} from '../api/productsApi';
 import {SCREENS} from '../navigation/screens';
+import {useTheme} from '../context/ThemeContext';
 
 const HomeScreen = () => {
   const navigation = useNavigation<any>();
+  const {colors} = useTheme();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    // Load products from public REST API when screen opens
     fetchProducts()
       .then(result => {
         setProducts(result);
@@ -36,11 +39,23 @@ const HomeScreen = () => {
 
   if (loading) {
     return (
-      <View style={styles.screen}>
+      <View
+        style={[
+          styles.screen,
+          {backgroundColor: colors.background},
+        ]}>
         <Header />
+
         <View style={styles.center}>
           <ActivityIndicator size="large" color="#1F3D2B" />
-          <Text style={styles.message}>Loading products...</Text>
+
+          <Text
+            style={[
+              styles.message,
+              {color: colors.secondaryText},
+            ]}>
+            Loading products...
+          </Text>
         </View>
       </View>
     );
@@ -48,8 +63,13 @@ const HomeScreen = () => {
 
   if (error) {
     return (
-      <View style={styles.screen}>
+      <View
+        style={[
+          styles.screen,
+          {backgroundColor: colors.background},
+        ]}>
         <Header />
+
         <View style={styles.center}>
           <Text style={styles.error}>{error}</Text>
         </View>
@@ -58,13 +78,20 @@ const HomeScreen = () => {
   }
 
   return (
-    <View style={styles.screen}>
+    <View
+      style={[
+        styles.screen,
+        {backgroundColor: colors.background},
+      ]}>
       <Header />
 
       <FlatList
         data={products}
         numColumns={2}
-        contentContainerStyle={styles.listContent}
+        contentContainerStyle={[
+          styles.listContent,
+          {backgroundColor: colors.background},
+        ]}
         columnWrapperStyle={styles.row}
         keyExtractor={item => item.id.toString()}
         renderItem={({item}) => (
@@ -93,7 +120,6 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
   },
 
   listContent: {
@@ -115,7 +141,6 @@ const styles = StyleSheet.create({
   message: {
     marginTop: 12,
     fontSize: 15,
-    color: '#6F6F6F',
     fontFamily: 'PlusJakartaSans-SemiBold',
   },
 
@@ -126,4 +151,5 @@ const styles = StyleSheet.create({
     fontFamily: 'PlusJakartaSans-SemiBold',
   },
 });
+
 

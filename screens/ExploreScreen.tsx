@@ -3,18 +3,22 @@ import {
   ActivityIndicator,
   FlatList,
   StyleSheet,
-  Text,
+ Text,
   View,
 } from 'react-native';
+
 import {useNavigation} from '@react-navigation/native';
 
 import Header from '../components/Header';
 import ProductCard from '../components/ProductCard';
+
 import {fetchProducts, Product} from '../api/productsApi';
 import {SCREENS} from '../navigation/screens';
+import {useTheme} from '../context/ThemeContext';
 
 const ExploreScreen = () => {
   const navigation = useNavigation<any>();
+  const {colors} = useTheme();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -35,11 +39,23 @@ const ExploreScreen = () => {
 
   if (loading) {
     return (
-      <View style={styles.screen}>
+      <View
+        style={[
+          styles.screen,
+          {backgroundColor: colors.background},
+        ]}>
         <Header />
+
         <View style={styles.center}>
           <ActivityIndicator size="large" color="#1F3D2B" />
-          <Text style={styles.message}>Loading products...</Text>
+
+          <Text
+            style={[
+              styles.message,
+              {color: colors.secondaryText},
+            ]}>
+            Loading products...
+          </Text>
         </View>
       </View>
     );
@@ -47,8 +63,13 @@ const ExploreScreen = () => {
 
   if (error) {
     return (
-      <View style={styles.screen}>
+      <View
+        style={[
+          styles.screen,
+          {backgroundColor: colors.background},
+        ]}>
         <Header />
+
         <View style={styles.center}>
           <Text style={styles.error}>{error}</Text>
         </View>
@@ -57,15 +78,28 @@ const ExploreScreen = () => {
   }
 
   return (
-    <View style={styles.screen}>
+    <View
+      style={[
+        styles.screen,
+        {backgroundColor: colors.background},
+      ]}>
       <Header />
 
-      <Text style={styles.title}>Explore</Text>
+      <Text
+        style={[
+          styles.title,
+          {color: colors.text},
+        ]}>
+        Explore
+      </Text>
 
       <FlatList
         data={products}
         numColumns={2}
-        contentContainerStyle={styles.listContent}
+        contentContainerStyle={[
+          styles.listContent,
+          {backgroundColor: colors.background},
+        ]}
         columnWrapperStyle={styles.row}
         keyExtractor={item => item.id.toString()}
         renderItem={({item}) => (
@@ -94,12 +128,10 @@ export default ExploreScreen;
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
   },
 
   title: {
     fontSize: 42,
-    color: '#6F6F6F',
     fontFamily: 'PlusJakartaSans-SemiBold',
     marginTop: 20,
     marginBottom: 16,
@@ -125,7 +157,6 @@ const styles = StyleSheet.create({
   message: {
     marginTop: 12,
     fontSize: 15,
-    color: '#6F6F6F',
     fontFamily: 'PlusJakartaSans-SemiBold',
   },
 
@@ -136,76 +167,3 @@ const styles = StyleSheet.create({
     fontFamily: 'PlusJakartaSans-SemiBold',
   },
 });
-
-
-// import React from 'react';
-// import {ScrollView, StyleSheet, View, Text} from 'react-native';
-
-// import Header from '../components/Header';
-// import ProductCard from '../components/ProductCard';
-
-// const ExploreScreen = () => {
-//   return (
-//     <View style={styles.screen}>
-//       <Header />
-
-//       <ScrollView contentContainerStyle={styles.content}>
-//         <Text style={styles.title}>Explore</Text>
-
-//         <View style={styles.grid}>
-//           <ProductCard
-//             title="Tailored Summer Edit"
-//             price="$138"
-//             image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-//           />
-
-//           <ProductCard
-//             title="Tailored Summer Edit"
-//             price="$138"
-//             image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-//           />
-
-//           <ProductCard
-//             title="Tailored Summer Edit"
-//             price="$138"
-//             image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-//           />
-
-//           <ProductCard
-//             title="Tailored Summer Edit"
-//             price="$138"
-//             image={require('../assets/images/home-screen/tailored-summer-edit.png')}
-//           />
-//         </View>
-//       </ScrollView>
-//     </View>
-//   );
-// };
-
-// export default ExploreScreen;
-
-// const styles = StyleSheet.create({
-//   screen: {
-//     flex: 1,
-//     backgroundColor: '#FFFFFF',
-//   },
-
-//   content: {
-//     paddingHorizontal: 20,
-//     paddingBottom: 24,
-//   },
-
-//   title: {
-//     fontSize: 42,
-//     color: '#6F6F6F',
-//     fontFamily: 'PlusJakartaSans-SemiBold',
-//     marginTop: 20,
-//     marginBottom: 16,
-//   },
-
-//   grid: {
-//     flexDirection: 'row',
-//     flexWrap: 'wrap',
-//     justifyContent: 'space-between',
-//   },
-// });

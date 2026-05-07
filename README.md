@@ -1,13 +1,13 @@
 ## 📱 Screenshots
 
-### Home Screen
-![BottomNavigation](assets/screenshots/HomeScreeen.png)
+### Home Screen Dark Theme
+![BottomNavigation](assets/screenshots/ThemeHomeScreen.png)
 
-### Explore Screen
-![Header](assets/screenshots/ExploreScreen.png)
+### Dark Theme Toggle
+![Header](assets/screenshots/ThemeProfile.png)
 
-### Details
-![CustomButton](assets/screenshots/Details.png)
+### Amount And Badge
+![CustomButton](assets/screenshots/Cart.png)
 
 
 # Getting Started
